@@ -7,26 +7,6 @@
   padding-top: clamp(5.75rem, 9vw, 7rem);
   isolation: isolate;
 }
-.hero-prism {
-  position: absolute;
-  z-index: 1;
-  right: clamp(2rem, 9vw, 10rem);
-  top: 14%;
-  width: min(38vw, 34rem);
-  height: min(38vw, 34rem);
-  opacity: .94;
-  filter: drop-shadow(0 2rem 3.5rem rgba(121, 103, 255, .23));
-  pointer-events: none;
-}
-.hero-prism::after {
-  content: "SIGNAL / 01";
-  position: absolute;
-  right: 2%;
-  bottom: 4%;
-  color: rgba(242, 242, 237, .48);
-  font: 500 .62rem/1 "DM Mono", monospace;
-  letter-spacing: .15em;
-}
 .landing-section::before {
   content: "";
   position: absolute;
@@ -431,15 +411,6 @@
   }
 }
 @media screen and (max-width: 640px) {
-  .hero-prism {
-    display: block;
-    top: 3.5rem;
-    right: -2.5rem;
-    width: min(62vw, 18rem);
-    height: min(62vw, 18rem);
-    opacity: .62;
-  }
-  .hero-prism::after { display: none; }
   .landing-scroll-cue {
     display: none;
   }
