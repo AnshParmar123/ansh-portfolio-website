@@ -2,6 +2,16 @@
   "name": "ansh-portfolio",
   "private": true,
   "version": "0.0.0",
+  "description": "Personal AI/ML portfolio of Ansh Parmar",
+  "author": "Ansh Parmar",
+  "homepage": "https://www.anshparmar.space",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AnshParmar123/ansh-portfolio-website.git"
+  },
+  "engines": {
+    "node": ">=20"
+  },
   "type": "module",
   "scripts": {
     "dev": "vite --host",
