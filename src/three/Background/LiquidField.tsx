@@ -78,7 +78,7 @@ function Liquid({ mobile }: { mobile: boolean }) {
   const trail = useMemo(() => Array.from({ length: TRAIL }, () => new THREE.Vector3(0.5, 0.5, 0)), []);
   const uniforms = useMemo(() => ({
     uTime: { value: 0 }, uScroll: { value: 0 }, uEnergy: { value: 0 },
-    uRes: { value: new THREE.Vector2(1, 1) }, uOct: { value: mobile ? liquidConfig.octaves.mobile : liquidConfig.octaves.desktop },
+    uRes: { value: new THREE.Vector2(1, 1) }, uOct: { value: mobile ? liquidConfig.octaves.mobile : (navigator.hardwareConcurrency ?? 8) <= 4 ? liquidConfig.octaves.lowPower : liquidConfig.octaves.desktop },
     uTrail: { value: trail },
     uLime: { value: new THREE.Color(neuralFieldConfig.colors.lime) },
     uPink: { value: new THREE.Color(neuralFieldConfig.colors.pink) },

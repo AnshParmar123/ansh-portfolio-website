@@ -11,6 +11,6 @@ export const liquidConfig = {
   trailLength: 14,
   trailFade: 0.12,
   brightness: 1.05,
-  octaves: { desktop: 5, mobile: 3 },
+  octaves: { desktop: 5, lowPower: 4, mobile: 3 },
   dpr: { desktop: 1.25, mobile: 1 },
 } as const;
