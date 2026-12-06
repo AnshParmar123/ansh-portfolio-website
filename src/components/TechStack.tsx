@@ -1,264 +1,158 @@
 import * as THREE from "three";
-import { memo, useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { Environment } from "@react-three/drei";
-import { EffectComposer, N8AO } from "@react-three/postprocessing";
-import {
-  BallCollider,
-  Physics,
-  RigidBody,
-  CylinderCollider,
-  RapierRigidBody,
-} from "@react-three/rapier";
 
-const textureLoader = new THREE.TextureLoader();
-const imageUrls = [
-  "/images/react2.webp",
-  "/images/next2.webp",
-  "/images/node2.webp",
-  "/images/express.webp",
-  "/images/mongo.webp",
-  "/images/mysql.webp",
-  "/images/typescript.webp",
-  "/images/javascript.webp",
+/**
+ * Skill Globe — your stack as a rotating 3D constellation.
+ * Chips sit on a sphere, linked by fine lines. Front chips grow and glow, back chips fade,
+ * so it reads as real depth. Pointer position tilts the globe; it auto-spins when idle.
+ */
+
+type Skill = { label: string; group: "ml" | "data" | "web" };
+
+const SKILLS: Skill[] = [
+  { label: "Python", group: "ml" }, { label: "PyTorch", group: "ml" },
+  { label: "scikit-learn", group: "ml" }, { label: "XGBoost", group: "ml" },
+  { label: "OpenCV", group: "ml" }, { label: "YOLO", group: "ml" },
+  { label: "MediaPipe", group: "ml" }, { label: "LangChain", group: "ml" },
+  { label: "SHAP", group: "ml" }, { label: "Hawkes models", group: "ml" },
+  { label: "Pandas", group: "data" }, { label: "Spark", group: "data" },
+  { label: "Kafka", group: "data" }, { label: "SQL", group: "data" },
+  { label: "Cassandra", group: "data" }, { label: "Streamlit", group: "data" },
+  { label: "React", group: "web" }, { label: "TypeScript", group: "web" },
+  { label: "Node.js", group: "web" }, { label: "Flask", group: "web" },
+  { label: "Astro", group: "web" }, { label: "Three.js", group: "web" },
+  { label: "n8n", group: "web" }, { label: "Git", group: "web" },
 ];
-const textures = imageUrls.map((url) => textureLoader.load(url));
 
-const sphereGeometry = new THREE.SphereGeometry(1, 20, 20);
+const COLORS = { ml: "#d7ff3f", data: "#ff5ea8", web: "#7967ff" } as const;
 
-const spheres = [...Array(18)].map(() => ({
-  scale: [0.7, 1, 0.8, 1, 1][Math.floor(Math.random() * 5)],
-}));
-const sphereMaterialIndices = spheres.map(
-  () => Math.floor(Math.random() * imageUrls.length)
-);
+function chipTexture(label: string, color: string) {
+  const w = 320, h = 104, c = document.createElement("canvas");
+  c.width = w; c.height = h;
+  const g = c.getContext("2d")!;
+  const r = 52;
+  g.beginPath();
+  g.roundRect(4, 4, w - 8, h - 8, r);
+  g.fillStyle = "rgba(14,15,16,0.88)"; g.fill();
+  g.lineWidth = 3; g.strokeStyle = color; g.globalAlpha = 0.85; g.stroke(); g.globalAlpha = 1;
+  g.beginPath(); g.arc(42, h / 2, 9, 0, Math.PI * 2); g.fillStyle = color; g.fill();
+  g.fillStyle = "#f4f6fa";
+  g.font = "600 38px Geist, 'Segoe UI', system-ui, sans-serif";
+  g.textBaseline = "middle"; g.textAlign = "left";
+  g.fillText(label, 66, h / 2 + 2, w - 90);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+  return t;
+}
 
-type SphereProps = {
-  vec?: THREE.Vector3;
-  scale: number;
-  r?: typeof THREE.MathUtils.randFloatSpread;
-  material: THREE.MeshPhysicalMaterial;
-  isActive: boolean;
-};
+const R = 5.4;
 
-function SphereGeo({
-  vec = new THREE.Vector3(),
-  scale,
-  r = THREE.MathUtils.randFloatSpread,
-  material,
-  isActive,
-}: SphereProps) {
-  const api = useRef<RapierRigidBody | null>(null);
+function Globe({ active, mobile }: { active: boolean; mobile: boolean }) {
+  const group = useRef<THREE.Group>(null);
+  const sprites = useRef<THREE.Sprite[]>([]);
+  const pts = useMemo(() => {
+    const n = SKILLS.length, golden = Math.PI * (3 - Math.sqrt(5));
+    return SKILLS.map((_, i) => {
+      const y = 1 - (i / (n - 1)) * 2, rad = Math.sqrt(1 - y * y), th = golden * i;
+      return new THREE.Vector3(Math.cos(th) * rad, y, Math.sin(th) * rad).multiplyScalar(R);
+    });
+  }, []);
+  const textures = useMemo(() => SKILLS.map((s) => chipTexture(s.label, COLORS[s.group])), []);
+  useEffect(() => () => textures.forEach((t) => t.dispose()), [textures]);
 
-  useFrame((_state, delta) => {
-    if (!isActive) return;
-    delta = Math.min(0.1, delta);
-    const impulse = vec
-      .copy(api.current!.translation())
-      .normalize()
-      .multiply(
-        new THREE.Vector3(
-          -50 * delta * scale,
-          -150 * delta * scale,
-          -50 * delta * scale
-        )
-      );
+  const lines = useMemo(() => {
+    const v: number[] = [];
+    pts.forEach((a, i) => pts.forEach((b, j) => {
+      if (j > i && a.distanceTo(b) < R * 0.86) v.push(a.x, a.y, a.z, b.x, b.y, b.z);
+    }));
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.Float32BufferAttribute(v, 3));
+    return g;
+  }, [pts]);
 
-    api.current?.applyImpulse(impulse, true);
+  const dust = useMemo(() => {
+    const n = mobile ? 250 : 700, p = new Float32Array(n * 3);
+    for (let i = 0; i < n; i++) {
+      const v = new THREE.Vector3().randomDirection().multiplyScalar(R * (0.55 + Math.random() * 0.9));
+      p.set([v.x, v.y, v.z], i * 3);
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.BufferAttribute(p, 3));
+    return g;
+  }, [mobile]);
+
+  const tilt = useRef({ x: 0, y: 0 });
+  const tmp = useMemo(() => new THREE.Vector3(), []);
+
+  useFrame((st, dt) => {
+    if (!active) return;
+    const g = group.current!;
+    const hasPointer = st.pointer.x !== 0 || st.pointer.y !== 0;
+    tilt.current.x += ((hasPointer ? -st.pointer.y * 0.45 : 0.18) - tilt.current.x) * Math.min(1, dt * 2);
+    tilt.current.y += ((hasPointer ? st.pointer.x * 0.9 : 0) - tilt.current.y) * Math.min(1, dt * 2);
+    g.rotation.y += dt * (0.22 + Math.abs(tilt.current.y) * 0.25);
+    g.rotation.x = tilt.current.x;
+    g.rotation.z = Math.sin(st.clock.elapsedTime * 0.3) * 0.05;
+    // depth cue: front chips bigger & brighter
+    sprites.current.forEach((s) => {
+      s.getWorldPosition(tmp);
+      const k = THREE.MathUtils.clamp((tmp.z + R) / (2 * R), 0, 1); // 0 back → 1 front
+      const sc = 0.62 + k * 0.78;
+      s.scale.set(sc * 2.5, sc * 0.81, 1);
+      (s.material as THREE.SpriteMaterial).opacity = 0.22 + k * 0.78;
+      s.renderOrder = Math.round(k * 100);
+    });
   });
 
   return (
-    <RigidBody
-      linearDamping={0.75}
-      angularDamping={0.15}
-      friction={0.2}
-      position={[r(20), r(20) - 25, r(20) - 10]}
-      ref={api}
-      colliders={false}
-    >
-      <BallCollider args={[scale]} />
-      <CylinderCollider
-        rotation={[Math.PI / 2, 0, 0]}
-        position={[0, 0, 1.2 * scale]}
-        args={[0.15 * scale, 0.275 * scale]}
-      />
-      <mesh
-        castShadow
-        receiveShadow
-        scale={scale}
-        geometry={sphereGeometry}
-        material={material}
-        rotation={[0.3, 1, 1]}
-      />
-    </RigidBody>
+    <group ref={group}>
+      <lineSegments geometry={lines}>
+        <lineBasicMaterial color="#9aa7ff" transparent opacity={0.14} depthWrite={false} />
+      </lineSegments>
+      <points geometry={dust}>
+        <pointsMaterial color="#d7ff3f" size={0.035} transparent opacity={0.45} depthWrite={false}
+          blending={THREE.AdditiveBlending} sizeAttenuation />
+      </points>
+      <mesh>
+        <icosahedronGeometry args={[R * 0.98, 2]} />
+        <meshBasicMaterial color="#7967ff" wireframe transparent opacity={0.05} depthWrite={false} />
+      </mesh>
+      {pts.map((p, i) => (
+        <sprite key={SKILLS[i].label} position={p}
+          ref={(el) => { if (el) sprites.current[i] = el; }}>
+          <spriteMaterial map={textures[i]} transparent depthWrite={false} depthTest={false} />
+        </sprite>
+      ))}
+    </group>
   );
 }
-
-type PointerProps = {
-  vec?: THREE.Vector3;
-  isActive: boolean;
-};
-
-function Pointer({ vec = new THREE.Vector3(), isActive }: PointerProps) {
-  const ref = useRef<RapierRigidBody>(null);
-
-  useFrame(({ pointer, viewport }) => {
-    if (!isActive) return;
-    const targetVec = vec.lerp(
-      new THREE.Vector3(
-        (pointer.x * viewport.width) / 2,
-        (pointer.y * viewport.height) / 2,
-        0
-      ),
-      0.2
-    );
-    ref.current?.setNextKinematicTranslation(targetVec);
-  });
-
-  return (
-    <RigidBody
-      position={[100, 100, 100]}
-      type="kinematicPosition"
-      colliders={false}
-      ref={ref}
-    >
-      <BallCollider args={[2]} />
-    </RigidBody>
-  );
-}
-
-function TechStackScene({
-  isInteractive,
-  materials,
-  useAmbientOcclusion,
-}: {
-  isInteractive: boolean;
-  materials: THREE.MeshPhysicalMaterial[];
-  useAmbientOcclusion: boolean;
-}) {
-  return (
-    <Canvas
-      dpr={[1, 1.5]}
-      frameloop={isInteractive ? "always" : "demand"}
-      shadows
-      gl={{
-        alpha: true,
-        antialias: false,
-        depth: false,
-        powerPreference: "high-performance",
-        stencil: false,
-      }}
-      camera={{ position: [0, 0, 20], fov: 32.5, near: 1, far: 100 }}
-      onCreated={(state) => {
-        state.gl.toneMappingExposure = 1.35;
-        state.gl.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
-      }}
-      className="tech-canvas"
-    >
-      <ambientLight intensity={0.95} />
-      <spotLight
-        position={[20, 20, 25]}
-        penumbra={1}
-        angle={0.2}
-        color="white"
-        castShadow
-        shadow-mapSize={[512, 512]}
-      />
-      <directionalLight position={[0, 5, -4]} intensity={1.75} />
-      <Physics gravity={[0, 0, 0]} paused={!isInteractive}>
-        <Pointer isActive={isInteractive} />
-        {spheres.map((props, index) => (
-          <SphereGeo
-            key={index}
-            {...props}
-            material={materials[sphereMaterialIndices[index]]}
-            isActive={isInteractive}
-          />
-        ))}
-      </Physics>
-      <Environment
-        files="/models/char_enviorment.hdr"
-        environmentIntensity={0.42}
-        environmentRotation={[0, 4, 2]}
-      />
-      {useAmbientOcclusion && (
-        <EffectComposer enableNormalPass={false}>
-          <N8AO color="#0f002c" aoRadius={1.6} intensity={0.85} />
-        </EffectComposer>
-      )}
-    </Canvas>
-  );
-}
-
-const MemoizedTechStackScene = memo(TechStackScene);
 
 const TechStack = () => {
-  const sectionRef = useRef<HTMLDivElement | null>(null);
-  const [isInteractive, setIsInteractive] = useState(false);
-  const [useAmbientOcclusion, setUseAmbientOcclusion] = useState(false);
+  const ref = useRef<HTMLDivElement | null>(null);
+  const [active, setActive] = useState(false);
+  const mobile = typeof window !== "undefined" && innerWidth < 760;
 
   useEffect(() => {
-    const mediaQuery = window.matchMedia(
-      "(max-width: 1024px), (pointer: coarse), (prefers-reduced-motion: reduce)"
-    );
-
-    const updateVisualMode = () => {
-      setUseAmbientOcclusion(!mediaQuery.matches);
-    };
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        setIsInteractive(Boolean(entry?.isIntersecting));
-      },
-      { threshold: 0.2, rootMargin: "10% 0px" }
-    );
-
-    updateVisualMode();
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
-    mediaQuery.addEventListener("change", updateVisualMode);
-
-    return () => {
-      observer.disconnect();
-      mediaQuery.removeEventListener("change", updateVisualMode);
-    };
-  }, []);
-
-  const materials = useMemo(() => {
-    return textures.map(
-      (texture) =>
-        new THREE.MeshPhysicalMaterial({
-          map: texture,
-          emissive: "#ffffff",
-          emissiveMap: texture,
-          emissiveIntensity: 0.3,
-          metalness: 0.5,
-          roughness: 1,
-          clearcoat: 0.1,
-        })
-    );
+    const obs = new IntersectionObserver(([e]) => setActive(Boolean(e?.isIntersecting)),
+      { threshold: 0.15, rootMargin: "10% 0px" });
+    if (ref.current) obs.observe(ref.current);
+    return () => obs.disconnect();
   }, []);
 
   return (
-    <div
-      className="techstack"
-      ref={sectionRef}
-      role="region"
-      aria-labelledby="tech-stack-title"
-      aria-describedby="tech-stack-description"
-    >
+    <div className="techstack" ref={ref} role="region"
+      aria-labelledby="tech-stack-title" aria-describedby="tech-stack-description">
       <h2 id="tech-stack-title" className="depth-heading" data-text="My Techstack"> My Techstack</h2>
       <p id="tech-stack-description" className="sr-only">
-        Interactive floating technology logos for Ansh Parmar's development
-        stack, including React, Next.js, Node.js, Express, MongoDB, MySQL,
-        TypeScript, and JavaScript.
+        A rotating 3D globe of Ansh Parmar's tools: {SKILLS.map((s) => s.label).join(", ")}.
       </p>
-      <MemoizedTechStackScene
-        isInteractive={isInteractive}
-        materials={materials}
-        useAmbientOcclusion={useAmbientOcclusion}
-      />
+      <Canvas className="tech-canvas" dpr={[1, mobile ? 1.5 : 2]} frameloop={active ? "always" : "demand"}
+        camera={{ position: [0, 0, mobile ? 19 : 15.5], fov: 42 }}
+        gl={{ alpha: true, antialias: true, powerPreference: "high-performance" }}
+        style={{ touchAction: "pan-y" }}>
+        <Globe active={active} mobile={mobile} />
+      </Canvas>
     </div>
   );
 };

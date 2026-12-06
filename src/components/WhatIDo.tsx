@@ -1,4 +1,7 @@
 import "./styles/WhatIDo.css";
+import { highlight } from "./Highlight";
+
+const CAP_HL = ["dependable product experiences", "real use cases", "machine-learning, automation, and computer-vision", "evaluate, and improve"];
 
 const capabilities = [
   {
@@ -30,7 +33,7 @@ const WhatIDo = () => {
             <span className="capability-index">{capability.index}</span>
             <div>
               <h3 className="depth-heading" data-text={capability.title}>{capability.title}</h3>
-              <p>{capability.description}</p>
+              <p>{highlight(capability.description, CAP_HL)}</p>
             </div>
             <div className="capability-stack" aria-label={`${capability.title} stack`}>
               {capability.stack.map((item) => <span key={item}>{item}</span>)}

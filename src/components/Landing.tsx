@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import HeroPrism from "./HeroPrism";
 import MagneticLink from "./MagneticLink";
 import "./styles/Landing.css";
 
@@ -14,7 +13,6 @@ const Landing = () => {
   return (
     <>
       <div className="landing-section" id="landingDiv">
-        <HeroPrism />
         <div className="landing-container">
           <div className="landing-intro">
             <h2>Hi, my name is</h2>

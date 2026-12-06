@@ -4,6 +4,23 @@
   "description": "Ansh Parmar's AI and machine learning portfolio.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0d0712",
-  "theme_color": "#0d0712"
+  "background_color": "#030405",
+  "theme_color": "#030405",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
 }

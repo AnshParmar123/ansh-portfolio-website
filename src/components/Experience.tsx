@@ -1,5 +1,18 @@
 import "./styles/Career.css";
 import "./styles/Experience.css";
+import { highlight } from "./Highlight";
+
+const EXP_HL = [
+  "production marketing website",
+  "Playwright test suite",
+  "n8n",
+  "lead-intake and follow-up workflow",
+  "12 viewport widths",
+  "on-page SEO",
+  "Python (Pandas)",
+  "insights and summary reports",
+  "Full Stack Development",
+];
 
 const experienceItems = [
   {
@@ -56,7 +69,7 @@ const Experience = () => {
               <div className="career-info-center">
                 <span>{item.marker}</span>
               </div>
-              <p>{item.description}</p>
+              <p>{highlight(item.description, EXP_HL)}</p>
             </div>
           ))}
         </div>

@@ -14,7 +14,7 @@ import Work from "./Work";
 import setSplitText from "./utils/splitText";
 
 const TechStack = lazy(() => import("./TechStack"));
-const LivingNeuralField = lazy(() => import("../three/Background/LivingNeuralField"));
+const LivingNeuralField = lazy(() => import("../three/Background/LiquidField"));
 
 const MainContainer = () => {
 

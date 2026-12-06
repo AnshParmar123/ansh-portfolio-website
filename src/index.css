@@ -445,3 +445,33 @@ div {
     transition: none;
   }
 }
+
+/* ---------- Highlighter marker ---------- */
+.hl,
+mark.hl {
+  --hl-c: 215, 255, 63;
+  background-color: transparent;
+  color: inherit;
+  -webkit-text-fill-color: currentColor;
+  text-shadow: none;
+  padding: 0 0.14em;
+  margin: 0 -0.14em;
+  border-radius: 0.25em 0.6em 0.3em 0.55em;
+  background-image:
+    linear-gradient(102deg, rgba(var(--hl-c), 0) 0, rgba(var(--hl-c), 0.46) 2.5%, rgba(var(--hl-c), 0.34) 50%, rgba(var(--hl-c), 0.48) 97%, rgba(var(--hl-c), 0) 100%);
+  background-repeat: no-repeat;
+  background-position: 0 90%;
+  background-size: 0% 64%;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-size 0.95s cubic-bezier(0.65, 0, 0.2, 1) var(--hl-delay, 0.35s);
+}
+.hl-pink, mark.hl-pink { --hl-c: 255, 94, 168; }
+.hl-violet, mark.hl-violet { --hl-c: 143, 125, 255; }
+.is-visible .hl,
+.hl.hl-on {
+  background-size: 100% 64%;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hl { background-size: 100% 64%; transition: none; }
+}
