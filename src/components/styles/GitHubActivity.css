@@ -1,0 +1,17 @@
+.activity-section { padding-block: clamp(3rem, 8vw, 6rem); }
+.activity-container { width: var(--cWidth); max-width: var(--cMaxWidth); margin: 0 auto; }
+.activity-container h2 { font-size: clamp(2.4rem, 6vw, 5rem); font-weight: 400; text-transform: uppercase; margin-bottom: 0.8rem; }
+.activity-lede { max-width: 46ch; color: rgba(242, 242, 237, 0.62); margin-bottom: 1.8rem; }
+.activity-card {
+  display: block;
+  padding: clamp(0.8rem, 2vw, 1.6rem);
+  border: 1px solid rgba(230, 234, 242, 0.1);
+  border-radius: clamp(1rem, 2.4vw, 1.6rem);
+  background: rgba(10, 11, 16, 0.55);
+  backdrop-filter: blur(10px);
+  overflow-x: auto;
+  transition: border-color 0.3s ease, transform 0.3s ease;
+}
+.activity-card:hover { border-color: rgba(215, 255, 63, 0.4); transform: translateY(-3px); }
+.activity-card img { display: block; width: 100%; min-width: 640px; height: auto; }
+.activity-link { display: inline-block; margin-top: 1.1rem; font-size: 0.9rem; color: #d7ff3f; }

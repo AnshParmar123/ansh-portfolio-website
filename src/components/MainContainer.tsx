@@ -4,6 +4,7 @@ import Career from "./Career";
 import Certifications from "./Certifications";
 import Contact from "./Contact";
 import Experience from "./Experience";
+import GitHubActivity from "./GitHubActivity";
 import Landing from "./Landing";
 import Navbar from "./Navbar";
 import SocialIcons from "./SocialIcons";
@@ -30,7 +31,7 @@ const MainContainer = () => {
 
     const revealTargets = Array.from(
       document.querySelectorAll(
-        ".landing-section, .about-section, .whatIDO, .career-section, .experience-section, .certifications-section, .work-section, .techstack, .contact-section"
+        ".landing-section, .about-section, .whatIDO, .career-section, .experience-section, .certifications-section, .work-section, .techstack, .activity-section, .contact-section"
       )
     );
 
@@ -83,6 +84,7 @@ const MainContainer = () => {
             <Suspense fallback={null}>
               <TechStack />
             </Suspense>
+            <GitHubActivity />
             <Contact />
           </div>
         </main>
