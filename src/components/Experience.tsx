@@ -1,6 +1,6 @@
 import "./styles/Career.css";
 import "./styles/Experience.css";
-import { highlight } from "./Highlight";
+import { highlight } from "./highlightText";
 
 const EXP_HL = [
   "production marketing website",

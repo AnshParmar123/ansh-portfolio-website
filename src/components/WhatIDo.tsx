@@ -1,5 +1,5 @@
 import "./styles/WhatIDo.css";
-import { highlight } from "./Highlight";
+import { highlight } from "./highlightText";
 
 const CAP_HL = ["dependable product experiences", "real use cases", "machine-learning, automation, and computer-vision", "evaluate, and improve"];
 
