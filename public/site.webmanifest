@@ -22,5 +22,13 @@
       "sizes": "any",
       "type": "image/svg+xml"
     }
-  ]
+  ],
+  "id": "/",
+  "lang": "en",
+  "categories": [
+    "portfolio",
+    "technology"
+  ],
+  "orientation": "any",
+  "scope": "/"
 }
