@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { FormEvent } from "react";
 import { MdArrowOutward, MdCopyright } from "react-icons/md";
 import "./styles/Contact.css";
+import ViewCounter from "./ViewCounter";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -246,6 +247,7 @@ const Contact = () => {
             <h5>
               <MdCopyright /> 2026
             </h5>
+            <ViewCounter />
             <p className="contact-tagline" lang="sa">
               कृष्णं वन्दे जगद्गुरुम् °•👁U👁•° 🌸
             </p>

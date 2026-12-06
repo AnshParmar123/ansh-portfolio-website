@@ -1,0 +1,24 @@
+.view-counter {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0.6rem 0 0;
+  padding: 0.45rem 0.95rem;
+  border: 1px solid rgba(215, 255, 63, 0.28);
+  border-radius: 999px;
+  background: rgba(215, 255, 63, 0.06);
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  color: rgba(242, 242, 237, 0.78);
+}
+.view-counter strong { color: #d7ff3f; font-variant-numeric: tabular-nums; font-weight: 700; }
+.view-counter-dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: #d7ff3f;
+  box-shadow: 0 0 10px #d7ff3f;
+  animation: viewPulse 1.8s ease-in-out infinite;
+}
+@keyframes viewPulse { 50% { opacity: 0.35; transform: scale(0.8); } }
+@media (prefers-reduced-motion: reduce) { .view-counter-dot { animation: none; } }
