@@ -132,6 +132,7 @@ const TechStack = () => {
   const ref = useRef<HTMLDivElement | null>(null);
   const [active, setActive] = useState(false);
   const mobile = typeof window !== "undefined" && innerWidth < 760;
+  const reduced = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   useEffect(() => {
     const obs = new IntersectionObserver(([e]) => setActive(Boolean(e?.isIntersecting)),
@@ -147,7 +148,7 @@ const TechStack = () => {
       <p id="tech-stack-description" className="sr-only">
         A rotating 3D globe of Ansh Parmar's tools: {SKILLS.map((s) => s.label).join(", ")}.
       </p>
-      <Canvas className="tech-canvas" dpr={[1, mobile ? 1.5 : 2]} frameloop={active ? "always" : "demand"}
+      <Canvas className="tech-canvas" dpr={[1, mobile ? 1.5 : 2]} frameloop={active && !reduced ? "always" : "demand"}
         camera={{ position: [0, 0, mobile ? 19 : 15.5], fov: 42 }}
         gl={{ alpha: true, antialias: true, powerPreference: "high-performance" }}
         style={{ touchAction: "pan-y" }}>
