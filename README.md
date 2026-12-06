@@ -3,6 +3,17 @@
 Personal AI/ML portfolio website built with React, TypeScript, Vite, Three.js,
 and Vercel serverless functions.
 
+## Design notes
+
+- **Background:** `src/three/Background/LiquidField.tsx` is a full-screen liquid shader that reacts to the
+  cursor and scroll. Tuning values live in `src/three/Background/config.ts`. `GalaxyField.tsx` and
+  `WaveField.tsx` are alternates; swap the lazy import in `src/components/MainContainer.tsx` to try them.
+- **Tech stack:** `src/components/TechStack.tsx` is a 3D skill globe (edit the `SKILLS` list at the top).
+  The earlier physics version is kept as `TechStackPhysics.tsx`.
+- **Loader:** `src/components/Loading.tsx` waits for real page readiness, with a minimum display time.
+- **Highlights:** wrap text in `<Hl>` or use `highlight(text, [phrases])` from `highlightText.tsx`.
+- **Motion:** the background, globe and loader respect `prefers-reduced-motion`.
+
 ## Scripts
 
 - `npm run dev` starts the local Vite server.
