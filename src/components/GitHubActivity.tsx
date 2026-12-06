@@ -21,9 +21,6 @@ const GitHubActivity = () => (
           />
         </picture>
       </a>
-      <a className="activity-link" href="https://github.com/AnshParmar123" target="_blank" rel="noreferrer" data-cursor="disable">
-        See everything on GitHub ↗
-      </a>
     </div>
   </section>
 );

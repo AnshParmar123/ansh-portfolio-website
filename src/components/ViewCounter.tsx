@@ -19,7 +19,10 @@ const ViewCounter = () => {
         sessionStorage.setItem(SESSION_KEY, "1");
         setTarget(data.count);
       })
-      .catch(() => {});
+      .catch(() => {
+        // local dev has no /api, so show a sample number to preview the styling (stripped from production builds)
+        if (import.meta.env.DEV && !cancelled) setTarget(1284);
+      });
     return () => { cancelled = true; };
   }, []);
 
@@ -39,10 +42,17 @@ const ViewCounter = () => {
 
   if (target === null) return null;
   return (
-    <p className="view-counter" aria-label={`${target.toLocaleString()} visitors so far`}>
-      <span className="view-counter-dot" aria-hidden="true" />
-      <strong>{shown.toLocaleString()}</strong> visitors
-    </p>
+    <section className="visitors-section section-container" id="visitors" aria-label="Visitor count">
+      <div className="visitors-card">
+        <p className="visitors-eyebrow">
+          <span className="view-counter-dot" aria-hidden="true" /> Live visitors
+        </p>
+        <p className="visitors-number" aria-label={`${target.toLocaleString()} visitors so far`}>
+          {shown.toLocaleString()}
+        </p>
+        <p className="visitors-caption">people have visited this portfolio</p>
+      </div>
+    </section>
   );
 };
 

@@ -14,4 +14,3 @@
 }
 .activity-card:hover { border-color: rgba(215, 255, 63, 0.4); transform: translateY(-3px); }
 .activity-card img { display: block; width: 100%; min-width: 640px; height: auto; }
-.activity-link { display: inline-block; margin-top: 1.1rem; font-size: 0.9rem; color: #d7ff3f; }
