@@ -3,8 +3,8 @@ import "./styles/ViewCounter.css";
 
 const SESSION_KEY = "portfolio_view_counted";
 
-/** Real visitor count from /api/views. Hides itself if the API is unavailable (e.g. local dev). */
-const ViewCounter = () => {
+/** Real visitor count from /api/views. Hides itself if the API is unavailable (e.g. local dev). Pass show={false} to count silently. */
+const ViewCounter = ({ show = true }: { show?: boolean }) => {
   const [target, setTarget] = useState<number | null>(null);
   const [shown, setShown] = useState(0);
   const rafRef = useRef(0);
@@ -40,7 +40,8 @@ const ViewCounter = () => {
     return () => cancelAnimationFrame(rafRef.current);
   }, [target]);
 
-  if (target === null) return null;
+  // `show={false}` keeps counting visits in the background without rendering the section
+  if (!show || target === null) return null;
   return (
     <section className="visitors-section section-container" id="visitors" aria-label="Visitor count">
       <div className="visitors-card">

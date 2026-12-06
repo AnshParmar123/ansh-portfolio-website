@@ -86,7 +86,8 @@ const MainContainer = () => {
               <TechStack />
             </Suspense>
             <GitHubActivity />
-            <ViewCounter />
+            {/* counting silently for now; switch to <ViewCounter /> to show the section */}
+            <ViewCounter show={false} />
             <Contact />
           </div>
         </main>
