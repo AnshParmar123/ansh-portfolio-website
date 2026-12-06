@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import * as THREE from "three";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { neuralFieldConfig } from "./config";
+import { liquidConfig, neuralFieldConfig } from "./config";
 import "./living-neural-field.css";
 
 /**
@@ -10,7 +10,7 @@ import "./living-neural-field.css";
  * and thin contour lines give the surface a 3D topographic feel.
  */
 
-const TRAIL = 14;
+const TRAIL: number = liquidConfig.trailLength;
 
 const vert = `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`;
 
@@ -64,7 +64,7 @@ const frag = /* glsl */ `
     col *= 1.0 + uEnergy * 0.35;
 
     // readability: keep it a dim atmosphere
-    col *= 1.05;
+    col *= ${liquidConfig.brightness.toFixed(2)};
     float vig = smoothstep(1.25, 0.2, length(vUv - 0.5) * 1.4);
     col *= mix(0.75, 1.0, vig);
     col += (hash(gl_FragCoord.xy + uTime) - 0.5) * 0.018; // film grain
@@ -78,7 +78,7 @@ function Liquid({ mobile }: { mobile: boolean }) {
   const trail = useMemo(() => Array.from({ length: TRAIL }, () => new THREE.Vector3(0.5, 0.5, 0)), []);
   const uniforms = useMemo(() => ({
     uTime: { value: 0 }, uScroll: { value: 0 }, uEnergy: { value: 0 },
-    uRes: { value: new THREE.Vector2(1, 1) }, uOct: { value: mobile ? 3 : 5 },
+    uRes: { value: new THREE.Vector2(1, 1) }, uOct: { value: mobile ? liquidConfig.octaves.mobile : liquidConfig.octaves.desktop },
     uTrail: { value: trail },
     uLime: { value: new THREE.Color(neuralFieldConfig.colors.lime) },
     uPink: { value: new THREE.Color(neuralFieldConfig.colors.pink) },
@@ -93,7 +93,7 @@ function Liquid({ mobile }: { mobile: boolean }) {
     uniforms.uScroll.value = sm.s;
     uniforms.uEnergy.value += (state.energy - uniforms.uEnergy.value) * Math.min(1, dt * 4);
     // fade existing wake, push a new head point when the pointer moves
-    for (const v of trail) v.z *= Math.pow(0.12, dt);
+    for (const v of trail) v.z *= Math.pow(liquidConfig.trailFade, dt);
     const dx = state.mx - sm.lx, dy = state.my - sm.ly;
     sm.acc += dt;
     if (state.moved && (dx * dx + dy * dy > 0.00002) && sm.acc > 0.016) {
@@ -150,7 +150,7 @@ export default function LiquidField() {
   if (!ok) return null;
   return (
     <div className={`living-neural-field${energized ? " is-energized" : ""}`} aria-hidden="true">
-      <Canvas dpr={[1, mobile ? 1 : 1.25]} frameloop={reduced ? "demand" : on ? "always" : "never"}
+      <Canvas dpr={[1, mobile ? liquidConfig.dpr.mobile : liquidConfig.dpr.desktop]} frameloop={reduced ? "demand" : on ? "always" : "never"}
         gl={{ alpha: false, antialias: false, powerPreference: "high-performance" }}>
         <Liquid mobile={mobile} />
       </Canvas>
