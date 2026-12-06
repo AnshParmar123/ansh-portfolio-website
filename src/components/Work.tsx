@@ -1,6 +1,14 @@
 import "./styles/Work.css";
+import { highlight } from "./highlightText";
 import WorkImage from "./WorkImage";
 import { useState } from "react";
+
+const WORK_HL = [
+  "73,000+ events",
+  "100% of major cascades",
+  "0.14–0.18/week",
+  "81% of eventually-liquidated USD",
+];
 
 const projectTitleParts: Record<string, string[]> = {
   CascadeSignal: ["Cascade", "Signal"],
@@ -117,7 +125,7 @@ const Work = () => {
                   </div>
                 </div>
                 <p className="work-tagline">{project.tagline}</p>
-                <p className="work-description">{project.description}</p>
+                <p className="work-description">{highlight(project.description, WORK_HL)}</p>
                 <div className="work-stack">
                   <span>Tech Stack</span>
                   <p>{project.tech}</p>
@@ -158,7 +166,7 @@ const Work = () => {
           ))}
         </div>
       </div>
-      {selectedProject && <div className="project-modal" role="dialog" aria-modal="true" aria-labelledby="case-study-title" onClick={() => setSelectedProject(null)}><article className="project-modal-card" onClick={(event) => event.stopPropagation()}><button className="project-modal-close" type="button" aria-label="Close case study" onClick={() => setSelectedProject(null)}>×</button><p>{selectedProject.category} / Case study</p><h3 id="case-study-title"><ProjectTitle name={selectedProject.name} /></h3><p className="project-modal-tagline">{selectedProject.tagline}</p><p>{selectedProject.description}</p><div><strong>Tech stack</strong><span>{selectedProject.tech}</span></div><div><strong>Highlights</strong><ul>{selectedProject.features.map((feature) => <li key={feature}>{feature}</li>)}</ul></div>{selectedProject.github && <a href={selectedProject.github} target="_blank" rel="noreferrer">View on GitHub ↗</a>}</article></div>}
+      {selectedProject && <div className="project-modal" role="dialog" aria-modal="true" aria-labelledby="case-study-title" onClick={() => setSelectedProject(null)}><article className="project-modal-card" onClick={(event) => event.stopPropagation()}><button className="project-modal-close" type="button" aria-label="Close case study" onClick={() => setSelectedProject(null)}>×</button><p>{selectedProject.category} / Case study</p><h3 id="case-study-title"><ProjectTitle name={selectedProject.name} /></h3><p className="project-modal-tagline">{selectedProject.tagline}</p><p>{highlight(selectedProject.description, WORK_HL)}</p><div><strong>Tech stack</strong><span>{selectedProject.tech}</span></div><div><strong>Highlights</strong><ul>{selectedProject.features.map((feature) => <li key={feature}>{feature}</li>)}</ul></div>{selectedProject.github && <a href={selectedProject.github} target="_blank" rel="noreferrer">View on GitHub ↗</a>}</article></div>}
     </div>
   );
 };
