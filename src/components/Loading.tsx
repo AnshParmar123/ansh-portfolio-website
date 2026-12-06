@@ -50,6 +50,14 @@ const Loading = ({ percent }: { percent: number }) => {
     window.sessionStorage.setItem(VISITED_KEY, "1");
   }, []);
 
+  // keep the page from scrolling behind the loader
+  useEffect(() => {
+    const html = document.documentElement;
+    const prev = html.style.overflow;
+    html.style.overflow = "hidden";
+    return () => { html.style.overflow = prev; };
+  }, []);
+
   useEffect(() => {
     pageReady().then(() => { readyRef.current = true; });
   }, []);
