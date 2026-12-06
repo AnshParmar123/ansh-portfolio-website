@@ -116,6 +116,7 @@ export default function LiquidField() {
   const [on, setOn] = useState(true);
   const [energized, setEnergized] = useState(false);
   const mobile = typeof window !== "undefined" && innerWidth < 760;
+  const reduced = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   useEffect(() => {
     setOk(!!document.createElement("canvas").getContext("webgl2"));
@@ -149,7 +150,7 @@ export default function LiquidField() {
   if (!ok) return null;
   return (
     <div className={`living-neural-field${energized ? " is-energized" : ""}`} aria-hidden="true">
-      <Canvas dpr={[1, mobile ? 1 : 1.25]} frameloop={on ? "always" : "never"}
+      <Canvas dpr={[1, mobile ? 1 : 1.25]} frameloop={reduced ? "demand" : on ? "always" : "never"}
         gl={{ alpha: false, antialias: false, powerPreference: "high-performance" }}>
         <Liquid mobile={mobile} />
       </Canvas>
