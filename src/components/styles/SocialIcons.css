@@ -56,3 +56,10 @@
     gap: 20px;
   }
 }
+
+/* Keep the rail off the content: pin it to the viewport's right edge, compact. */
+.icons-section { left: auto; right: 0; width: auto; max-width: none; transform: none; }
+.social-icons { left: auto; right: clamp(0.5rem, 1vw, 1rem); padding: 0.45rem; }
+@media only screen and (min-width: 900px) { .social-icons { gap: 10px; } }
+.social-icons span { width: 2.4rem; height: 2.4rem; }
+.social-icons a { font-size: 1.2rem; }

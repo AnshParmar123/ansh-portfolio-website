@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import MagneticLink from "./MagneticLink";
 import "./styles/Landing.css";
 
-const roles = ["AI/ML Student", "AI Builder", "Developer"];
+const roles = ["AI/ML Engineer", "Full-Stack Developer", "ML Researcher"];
 
 const Landing = () => {
   const [role, setRole] = useState(0);
@@ -59,7 +59,7 @@ const Landing = () => {
               </div>
               <div>
                 <dt>Projects</dt>
-                <dd>04</dd>
+                <dd>05</dd>
               </div>
               <div>
                 <dt>Experience</dt>

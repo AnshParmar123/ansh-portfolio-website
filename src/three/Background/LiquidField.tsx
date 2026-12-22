@@ -56,9 +56,9 @@ const frag = /* glsl */ `
     col = mix(col, uPink * 0.75, smoothstep(0.35, 0.95, r.x) * smoothstep(0.35, 0.8, f) * 0.6);
     // topographic contour lines (gives depth)
     float line = smoothstep(0.012, 0.0, abs(fract(f * 9.0) - 0.5) - 0.47);
-    col += uLime * line * 0.22 * (0.4 + f);
+    col += uLime * line * 0.11 * (0.4 + f);
     // bright ridges
-    col += uLime * pow(smoothstep(0.55, 0.9, f), 3.0) * 0.22;
+    col += uLime * pow(smoothstep(0.55, 0.9, f), 3.0) * 0.1;
     // cursor glow
     col += mix(uViolet, uLime, 0.5) * glow * 0.09;
     col *= 1.0 + uEnergy * 0.35;

@@ -4,7 +4,6 @@ import Career from "./Career";
 import Certifications from "./Certifications";
 import Contact from "./Contact";
 import Experience from "./Experience";
-import GitHubActivity from "./GitHubActivity";
 import ViewCounter from "./ViewCounter";
 import Landing from "./Landing";
 import Navbar from "./Navbar";
@@ -85,7 +84,6 @@ const MainContainer = () => {
             <Suspense fallback={null}>
               <TechStack />
             </Suspense>
-            <GitHubActivity />
             {/* counting silently for now; switch to <ViewCounter /> to show the section */}
             <ViewCounter show={false} />
             <Contact />
