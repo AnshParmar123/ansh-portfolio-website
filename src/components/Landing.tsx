@@ -42,7 +42,7 @@ const Landing = () => {
                 View Projects
               </MagneticLink>
               <MagneticLink
-                href="/documents/Ansh_Parmar_Resume.pdf?v=4"
+                href="/documents/Ansh_Parmar_Resume.pdf?v=5"
                 target="_blank"
                 rel="noreferrer"
                 className="landing-cta landing-cta-secondary"
