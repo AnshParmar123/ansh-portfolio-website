@@ -6,6 +6,7 @@ const EXP_HL = [
   "production marketing website",
   "Playwright test suite",
   "n8n",
+  "AI chatbot",
   "lead-intake and follow-up workflow",
   "12 viewport widths",
   "on-page SEO",
@@ -16,19 +17,19 @@ const EXP_HL = [
 
 const experienceItems = [
   {
+    title: "Web Developer & AI Automation Intern",
+    subtitle: "3DOTS CREATIVE SOLUTIONS · Remote",
+    marker: "JUL '26 — NOV '26",
+    description:
+      "Designed and shipped a production marketing website for a creative agency using Astro, TypeScript, and CSS, implementing on-page SEO (dynamic sitemap, robots.txt, schema.org markup), an accessibility-first motion system, and a Playwright test suite covering forms, navigation, and responsive layout across 12 viewport widths. Automated the agency's lead-intake and follow-up workflow with n8n, routing website form submissions to email and WhatsApp automatically, and worked on extending it with an AI chatbot for customer interaction and lead handling.",
+  },
+  {
     title: "Full Stack Development Intern",
     subtitle: "DecodeLabs · Virtual",
     marker: "SEP '26 — OCT '26",
     description:
       "Completed the DecodeLabs Virtual Internship Program in Full Stack Development, applying hands-on problem-solving skills across real-world projects and collaborative tasks.",
     certificate: "/documents/decodelabs-full-stack-internship-certificate.pdf",
-  },
-  {
-    title: "AI & Web Developer Intern",
-    subtitle: "3DOTS CREATIVE SOLUTIONS · Remote",
-    marker: "JUL '26 — PRESENT",
-    description:
-      "Designed and shipped a production marketing website for a creative agency using Astro, TypeScript, and CSS, implementing on-page SEO (dynamic sitemap, robots.txt, schema.org markup), an accessibility-first motion system, and a Playwright test suite covering forms, navigation, and responsive layout across 12 viewport widths. Automated the agency's lead-intake and follow-up workflow with n8n, routing website form submissions to email and WhatsApp automatically.",
   },
   {
     title: "Data Analytics Intern",
