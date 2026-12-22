@@ -77,11 +77,11 @@ const MainContainer = () => {
           <div className="container-main">
             <Landing />
             <About />
+            <Work />
             <WhatIDo />
             <Career />
             <Experience />
             <Certifications />
-            <Work />
             <Suspense fallback={null}>
               <TechStack />
             </Suspense>

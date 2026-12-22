@@ -2,6 +2,8 @@ import "./styles/Work.css";
 import { highlight } from "./highlightText";
 import WorkImage from "./WorkImage";
 import { useState } from "react";
+import { findCaseStudy } from "../data/caseStudies";
+import { rememberHomeScroll } from "../utils/returnNav";
 
 const WORK_HL = [
   "73,000+ events",
@@ -15,6 +17,7 @@ const projectTitleParts: Record<string, string[]> = {
   "LipSync AI": ["LipSync", "AI"],
   InsightX: ["Insight", "X"],
   "Smart Attendance System": ["Smart", "Attendance", "System"],
+  "SupportTriage AI": ["Support", "Triage", "AI"],
 };
 
 const ProjectTitle = ({ name }: { name: string }) => (
@@ -43,6 +46,7 @@ const projects = [
       "0.14–0.18 false alarms per week out-of-sample",
     ],
     github: "https://github.com/AnshParmar123/CascadeSignal",
+    slug: "cascadesignal",
   },
   {
     name: "LipSync AI",
@@ -58,6 +62,24 @@ const projects = [
       "Real-time facial emotion analysis",
       "JWT-authenticated prediction API",
     ],
+    slug: "lipsync-ai",
+  },
+  {
+    name: "SupportTriage AI",
+    category: "Applied AI",
+    tagline: "Support-triage assistant that knows when to hand off to a human",
+    tech: "Python, scikit-learn, Retrieval, Streamlit, pytest",
+    description:
+      "Classifies customer-support messages into 8 intents, retrieves how similar cases were resolved before, drafts a traceable reply, and escalates risky cases to a human with a written reason. Evaluated on 200 reviewed Delta Air Lines support tweets from a public Kaggle dataset: 85.7% macro F1 and 86.4% escalation recall, against trivial and keyword baselines.",
+    image: "/images/project-supporttriage.svg",
+    features: [
+      "8-intent classifier with retrieval of past resolutions",
+      "Safety policy that escalates with an explicit reason",
+      "Golden-set evaluation against two baselines",
+      "Streamlit app to inspect every decision",
+    ],
+    github: "https://github.com/AnshParmar123/supporttriage-ai",
+    slug: "supporttriage-ai",
   },
   {
     name: "InsightX",
@@ -139,7 +161,11 @@ const Work = () => {
                   </ul>
                 </div>
                 <div className="work-actions">
-                  <button type="button" className="work-case-study" onClick={() => setSelectedProject(project)}>Case Study ↗</button>
+                  {"slug" in project && project.slug && findCaseStudy(project.slug) ? (
+                    <a className="work-case-study" href={`/projects/${project.slug}`} onClick={rememberHomeScroll}>Full Case Study →</a>
+                  ) : (
+                    <button type="button" className="work-case-study" onClick={() => setSelectedProject(project)}>Case Study ↗</button>
+                  )}
                   <a
                     href="#contact"
                     data-href="#contact"
